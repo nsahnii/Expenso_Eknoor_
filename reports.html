@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Expenso – Reports</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <nav class="navbar">
+    <span class="logo">Expenso</span>
+    <div class="nav-links">
+      <a href="expenses.html">Expenses</a>
+      <a href="add.html">Add</a>
+      <a href="budget.html">Budget</a>
+      <a href="reports.html" class="active">Reports</a>
+      <a href="#" id="logout-link">Logout</a>
+    </div>
+  </nav>
+  <div class="container">
+    <h2>Reports</h2>
+    <div id="weekly-report" class="card">
+      <h3 style="margin-top:0">Weekly Report</h3>
+      <div class="report-summary">
+        <div class="summary-header">Weekly Spending by Category</div>
+        <div id="weekly-category-summary" class="category-summary"></div>
+        <canvas id="weekly-category-chart" width="400" height="200"></canvas>
+      </div>
+      <canvas id="weekly-chart" width="400" height="200"></canvas>
+      <table id="weekly-table" class="report-table"></table>
+    </div>
+    <div id="monthly-report" class="card">
+      <h3 style="margin-top:0">Monthly Report</h3>
+      <div class="report-summary">
+        <div class="summary-header">Monthly Spending by Category</div>
+        <div id="monthly-category-summary" class="category-summary"></div>
+        <canvas id="monthly-category-chart" width="400" height="200"></canvas>
+      </div>
+      <canvas id="monthly-chart" width="400" height="200"></canvas>
+      <table id="monthly-table" class="report-table"></table>
+    </div>
+    <div id="category-report" class="card">
+      <h3 style="margin-top:0">Category-based Report</h3>
+      <div class="category-filter">
+        <select id="category-filter" class="report-select">
+          <option value="">Select a category</option>
+        </select>
+      </div>
+      <div id="category-report-content">
+        <div id="category-summary" class="summary-section"></div>
+        <table id="category-table" class="report-table">
+          <tbody>
+            <tr><td colspan="4" class="empty-message">Please select a category to view expenses</td></tr>
+          </tbody>
+        </table>
+        <canvas id="category-chart" width="400" height="200"></canvas>
+      </div>
+    </div>
+    <div class="card" style="text-align:center;">
+      <button id="download-report" class="btn-primary" style="max-width:260px;">Download CSV</button>
+    </div>
+  </div>
+  <script src="js/utils.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="js/reports.js"></script>
+</body>
+</html>
